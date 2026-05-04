@@ -1,0 +1,17 @@
+🧩 Count Subarrays with Exactly K Distinct Integers
+
+🎯 Problem Statement
+
+Given an integer array nums and an integer k,
+return the number of subarrays with exactly k distinct integers.
+
+🧠 Why this is powerful
+Teaches problem transformation
+Combines:
+Sliding window
+HashMap
+Counting trick
+
+
+main idea is:
+Exactly K = AtMost(K) - AtMost(K-1)

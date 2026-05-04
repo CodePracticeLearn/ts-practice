@@ -1,6 +1,6 @@
 
-
-/* 👉 This is where sliding window becomes smart, not just mechanical.
+/* 🟠 Level 2
+ 👉 This is where sliding window becomes smart, not just mechanical.
 
     Window expands normally
 
@@ -47,6 +47,7 @@ function characterReplacement(s: string, k: number): number {
     return maxLength;
 }
 
+console.log(characterReplacement("AABABBA", 1)); // 4
 
 /*
 
@@ -64,7 +65,7 @@ s = "AABABBA", k = 1
 👉 Changes needed = 4 - 3 = 1 ≤ k ✅
 ⚠️ Step 2: Becomes Invalid
 Right	Char	Window	maxFreq	Check
-4	B	AABAB	3	5 - 3 = 2 ❌
+    4	B	   AABAB	 3	     5 - 3 = 2 ❌
 
 👉 Too many replacements needed → shrink
 

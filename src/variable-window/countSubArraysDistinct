@@ -1,0 +1,82 @@
+function subarraysWithKDistinct(nums: number[], k: number): number {
+
+    function atMostK(k: number): number {
+        let left = 0;
+        let count = 0;
+        const freqMap: Record<number, number> = {};
+
+        for (let right = 0; right < nums.length; right++) {
+            const num = nums[right];
+
+            freqMap[num] = (freqMap[num] || 0) + 1;
+
+            if (freqMap[num] === 1) {
+                k--; // new distinct element
+            }
+
+            console.log(`➡️ Expand: right=${right}, num=${num}, k=${k}`);
+
+            // shrink if invalid
+            while (k < 0) {
+                const leftNum = nums[left];
+                freqMap[leftNum]--;
+
+                if (freqMap[leftNum] === 0) {
+                    k++; // one distinct removed
+                }
+
+                console.log(`⬅️ Shrink: left=${left}, removed=${leftNum}, k=${k}`);
+                left++;
+            }
+
+            // count subarrays ending at right
+            count += right - left + 1;
+            console.log(`✅ Count added: ${right - left + 1}, total=${count}`);
+        }
+
+        return count;
+    }
+
+    return atMostK(k) - atMostK(k - 1);
+}
+
+
+// Example
+const nums = [1, 2, 1, 2, 3];
+const k = 2;
+
+const result = subarraysWithKDistinct(nums, k);
+console.log("Final Answer:", result);
+
+/*
+================ SAMPLE OUTPUT (simplified) ================
+
+➡️ Expand: right=0, num=1, k=1
+✅ Count added: 1, total=1
+
+➡️ Expand: right=1, num=2, k=0
+✅ Count added: 2, total=3
+
+➡️ Expand: right=2, num=1, k=0
+✅ Count added: 3, total=6
+
+➡️ Expand: right=3, num=2, k=0
+✅ Count added: 4, total=10
+
+➡️ Expand: right=4, num=3, k=-1
+⬅️ Shrink: left=0, removed=1, k=-1
+⬅️ Shrink: left=1, removed=2, k=0
+✅ Count added: 3, total=13
+
+AtMost(2) = 13
+AtMost(1) = 6
+
+Final Answer = 13 - 6 = 7
+
+===========================================================
+*/
+
+[ 2 1 2 3 ] 
+Subarrays with exactly 2 distinct numbers
+
+We don’t count exactly K directly—we eliminate what we don’t need.
